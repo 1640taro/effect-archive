@@ -278,6 +278,37 @@ footer a {
     color: #25f4ee;
 }
 
+
+/* Effect detail and direct links */
+.effect-detail {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.effect-direct {
+    display: block;
+    margin: 8px 10px 10px;
+    padding: 8px 4px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--accent);
+    font-size: 11px;
+    text-align: center;
+    text-decoration: none;
+    transition: background .2s, color .2s;
+}
+
+.effect-direct:hover {
+    background: var(--accent);
+    color: var(--bg);
+}
+
+.effect .play {
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
 </style>
 </head>
 
@@ -384,12 +415,29 @@ function shuffle(items) {
     return result;
 }
 
+
+function effectPageUrl(effect) {
+    let folder = "youtube";
+
+    if (effect.platform === "Snapchat") {
+        folder = effect.type === "lens"
+            ? "lens"
+            : "spotlight";
+    } else if (effect.platform === "TikTok") {
+        folder = "tiktok";
+    }
+
+    return "./effects/" + folder + "/" +
+        encodeURIComponent(effect.id) + "/";
+}
+
 function createCard(effect) {
-    const card = document.createElement("a");
+    const card = document.createElement("div");
     card.className = "effect";
-    card.href = effect.url;
-    card.target = "_blank";
-    card.rel = "noopener noreferrer";
+
+    const detail = document.createElement("a");
+    detail.className = "effect-detail";
+    detail.href = effectPageUrl(effect);
 
     const thumb = document.createElement("div");
     thumb.className = "thumb";
@@ -402,7 +450,7 @@ function createCard(effect) {
 
     const play = document.createElement("span");
     play.className = "play";
-    play.textContent = "▶";
+    play.textContent = "VIEW EFFECT";
 
     thumb.append(img, play);
 
@@ -412,27 +460,34 @@ function createCard(effect) {
 
     const platform = document.createElement("div");
     platform.className = "effect-platform";
-    
-if (effect.platform === "Snapchat") {
-    platform.classList.add("snapchat");
-    platform.textContent = effect.type === "lens"
-        ? "SNAPCHAT LENS"
-        : "SNAPCHAT SPOTLIGHT";
 
-    if (effect.type === "lens") {
-        play.textContent = "TRY LENS";
-    }
-} else {
-    if (effect.platform === "TikTok") {
+    const direct = document.createElement("a");
+    direct.className = "effect-direct";
+    direct.href = effect.url;
+    direct.target = "_blank";
+    direct.rel = "noopener noreferrer";
+
+    if (effect.platform === "Snapchat") {
+        platform.classList.add("snapchat");
+
+        if (effect.type === "lens") {
+            platform.textContent = "SNAPCHAT LENS";
+            direct.textContent = "Try Lens ↗";
+        } else {
+            platform.textContent = "SNAPCHAT SPOTLIGHT";
+            direct.textContent = "Watch on Snapchat ↗";
+        }
+    } else if (effect.platform === "TikTok") {
         platform.classList.add("tiktok");
         platform.textContent = "TIKTOK";
+        direct.textContent = "Watch on TikTok ↗";
     } else {
         platform.textContent = "YOUTUBE SHORTS";
+        direct.textContent = "Watch on YouTube ↗";
     }
-}
 
-
-    card.append(thumb, title, platform);
+    detail.append(thumb, title, platform);
+    card.append(detail, direct);
 
     return card;
 }

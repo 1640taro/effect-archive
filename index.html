@@ -420,6 +420,15 @@ function appendPage() {
 }
 
 function refresh() {
+
+    const platformCount = effects.filter(effect =>
+        selectedPlatform === "all" ||
+        effect.platform === selectedPlatform
+    ).length;
+
+    document.getElementById("totalCount").textContent =
+        platformCount.toLocaleString();
+
     const q = search.value.toLowerCase().trim();
 
     

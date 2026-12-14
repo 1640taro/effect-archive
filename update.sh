@@ -62,7 +62,14 @@ else
     echo "WARNING: Keeping existing TikTok data."
 fi
 
+echo "=== Building Effect Pages and Sitemap ==="
+python3 scripts/build_pages.py
+
 echo "=== Publishing ==="
+git add scripts/build_pages.py
+git add -A -- effects/
+git add sitemap.xml
+
 
 git add data/effects.json
 git add data/snapchat.json

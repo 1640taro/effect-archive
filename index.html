@@ -597,6 +597,15 @@ document.getElementById("surprise")
             Math.floor(Math.random() * filtered.length)
         ];
 
+        if (typeof window.gtag === "function") {
+            window.gtag("event", "surprise_click", {
+                effect_id: item.id,
+                effect_title: item.title,
+                effect_platform: item.platform,
+                link_url: item.url
+            });
+        }
+
         window.open(
             item.url,
             "_blank",

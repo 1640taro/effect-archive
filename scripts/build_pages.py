@@ -168,6 +168,7 @@ for i, item in enumerate(items):
 <meta property="og:image" content="{esc(item["image"])}">
 <meta name="twitter:card" content="summary_large_image">
 <style>{STYLE}</style>
+<script src="/assets/analytics.js" defer></script>
 </head>
 <body>
 <main>

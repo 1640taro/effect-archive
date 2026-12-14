@@ -1,3 +1,4 @@
+from archive_utils import merge_archive, save_archive
 import json
 import re
 from pathlib import Path
@@ -59,12 +60,11 @@ for entry in entries:
 output = root / "data/effects.json"
 output.parent.mkdir(exist_ok=True)
 
-with output.open("w", encoding="utf-8") as f:
-    json.dump(
-        effects, f,
-        ensure_ascii=False,
-        indent=2
-    )
+effects = merge_archive(
+    output, effects, excluded
+)
+
+save_archive(output, effects)
 
 print("Source videos:", len(entries))
 print("Published candidates:", len(effects))

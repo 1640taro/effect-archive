@@ -67,6 +67,8 @@ python3 scripts/build_pages.py
 
 echo "=== Publishing ==="
 git add scripts/build_pages.py
+git add scripts/archive_utils.py
+git add scripts/build_archive.py
 git add -A -- effects/
 git add sitemap.xml
 

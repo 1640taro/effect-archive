@@ -1,3 +1,4 @@
+from archive_utils import merge_archive, save_archive
 import json
 import re
 import time
@@ -147,10 +148,14 @@ effects.sort(
 if not effects:
     raise SystemExit("ERROR: No usable TikTok videos.")
 
-OUTPUT.write_text(
-    json.dumps(effects, ensure_ascii=False, indent=2),
-    encoding="utf-8"
+effects = merge_archive(OUTPUT, effects)
+
+effects.sort(
+    key=lambda x: x.get("date", ""),
+    reverse=True
 )
+
+save_archive(OUTPUT, effects)
 
 print("\n=== TikTok Archive ===")
 print("Published  :", len(effects))

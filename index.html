@@ -251,6 +251,17 @@ footer a {
     color: #fffc00;
 }
 
+
+.platform-tabs button[data-platform="TikTok"].active {
+    background: #25f4ee;
+    color: #101010;
+    border-color: #25f4ee;
+}
+
+.effect-platform.tiktok {
+    color: #25f4ee;
+}
+
 </style>
 </head>
 
@@ -284,6 +295,9 @@ footer a {
         aria-pressed="false">YouTube</button>
     <button data-platform="Snapchat"
         aria-pressed="false">Snapchat</button>
+
+    <button data-platform="TikTok"
+        aria-pressed="false">TikTok</button>
 </nav>
 
 <section class="controls">
@@ -319,6 +333,11 @@ footer a {
     <a href="https://www.snapchat.com/@torinohito"
        target="_blank"
        rel="noopener noreferrer">Snapchat</a>
+
+    &nbsp; / &nbsp;
+    <a href="https://www.tiktok.com/@torinohito.lens"
+       target="_blank"
+       rel="noopener noreferrer">TikTok</a>
 </footer>
 
 </div>
@@ -388,7 +407,12 @@ if (effect.platform === "Snapchat") {
         play.textContent = "TRY LENS";
     }
 } else {
-    platform.textContent = "YOUTUBE SHORTS";
+    if (effect.platform === "TikTok") {
+        platform.classList.add("tiktok");
+        platform.textContent = "TIKTOK";
+    } else {
+        platform.textContent = "YOUTUBE SHORTS";
+    }
 }
 
 
@@ -530,7 +554,8 @@ async function init() {
         const results = await Promise.allSettled([
             fetchArchive("./data/effects.json"),
             fetchArchive("./data/spotlight.json"),
-            fetchArchive("./data/snapchat.json")
+            fetchArchive("./data/snapchat.json"),
+            fetchArchive("./data/tiktok.json")
         ]);
 
         const archives = results.map(result => {
@@ -542,18 +567,19 @@ async function init() {
             return [];
         });
 
-        const [youtube, spotlight, lenses] = archives;
+        const [youtube, spotlight, lenses, tiktok] = archives;
 
         // Mix YouTube and Spotlight while preserving
         // their respective source order.
         effects = [];
 
         for (let i = 0;
-             i < Math.max(youtube.length, spotlight.length);
+             i < Math.max(youtube.length, spotlight.length, tiktok.length);
              i++) {
 
             if (youtube[i]) effects.push(youtube[i]);
             if (spotlight[i]) effects.push(spotlight[i]);
+            if (tiktok[i]) effects.push(tiktok[i]);
         }
 
         // Older Snapchat Lenses follow Spotlight.

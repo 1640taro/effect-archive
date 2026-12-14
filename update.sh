@@ -43,6 +43,25 @@ else
     echo "WARNING: Snapchat fetch failed."
 fi
 
+
+echo "=== Fetching TikTok ==="
+
+if "$YTDLP" --flat-playlist --skip-download \
+    --dump-single-json \
+    "https://www.tiktok.com/@torinohito.lens" \
+    > "$WORK/tiktok-raw.tmp.json" \
+    && python3 -m json.tool \
+       "$WORK/tiktok-raw.tmp.json" > /dev/null
+then
+    mv "$WORK/tiktok-raw.tmp.json" \
+       "$WORK/tiktok-raw.json"
+
+    python3 scripts/build_tiktok.py \
+      || echo "WARNING: TikTok build failed."
+else
+    echo "WARNING: Keeping existing TikTok data."
+fi
+
 echo "=== Publishing ==="
 
 git add data/effects.json
@@ -50,6 +69,9 @@ git add data/snapchat.json
 git add data/spotlight.json
 git add scripts/build_snapchat.py
 git add scripts/build_spotlight.py
+git add data/tiktok.json
+git add assets/tiktok/
+git add scripts/build_tiktok.py
 git add update.sh
 
 if git diff --cached --quiet; then

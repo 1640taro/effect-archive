@@ -91,4 +91,9 @@ fi
 
 git push origin main
 
+echo "=== Notifying IndexNow ==="
+
+python3 scripts/notify_indexnow.py   || echo "WARNING: IndexNow will retry next time."
+
+
 echo "=== Update complete ==="

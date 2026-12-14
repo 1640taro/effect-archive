@@ -216,6 +216,41 @@ footer a {
         gap: 14px;
     }
 }
+
+.platform-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 16px 0;
+}
+
+.platform-tabs button {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.platform-tabs button.active {
+    background: var(--accent);
+    color: #101010;
+    border-color: var(--accent);
+}
+
+.platform-tabs button[data-platform="YouTube"].active {
+    background: #cc0000;
+    color: white;
+    border-color: #cc0000;
+}
+
+.platform-tabs button[data-platform="Snapchat"].active {
+    background: #fffc00;
+    color: #101010;
+    border-color: #fffc00;
+}
+
+.effect-platform.snapchat {
+    color: #fffc00;
+}
+
 </style>
 </head>
 
@@ -240,6 +275,16 @@ footer a {
         ↝ SURPRISE ME
     </button>
 </section>
+
+
+<nav class="platform-tabs" aria-label="Platforms">
+    <button class="active" data-platform="all"
+        aria-pressed="true">ALL</button>
+    <button data-platform="YouTube"
+        aria-pressed="false">YouTube</button>
+    <button data-platform="Snapchat"
+        aria-pressed="false">Snapchat</button>
+</nav>
 
 <section class="controls">
     <input id="search"
@@ -269,6 +314,11 @@ footer a {
     &nbsp; / &nbsp;
     <a href="https://www.youtube.com/@chantaro860/shorts/"
        target="_blank" rel="noopener noreferrer">YouTube</a>
+
+    &nbsp; / &nbsp;
+    <a href="https://www.snapchat.com/@torinohito"
+       target="_blank"
+       rel="noopener noreferrer">Snapchat</a>
 </footer>
 
 </div>
@@ -278,7 +328,10 @@ const PAGE_SIZE = 24;
 
 let effects = [];
 let filtered = [];
+
 let displayed = 0;
+let selectedPlatform = "all";
+
 
 const gallery = document.getElementById("gallery");
 const search = document.getElementById("search");
@@ -324,7 +377,20 @@ function createCard(effect) {
 
     const platform = document.createElement("div");
     platform.className = "effect-platform";
+    
+if (effect.platform === "Snapchat") {
+    platform.classList.add("snapchat");
+    platform.textContent = effect.type === "lens"
+        ? "SNAPCHAT LENS"
+        : "SNAPCHAT SPOTLIGHT";
+
+    if (effect.type === "lens") {
+        play.textContent = "TRY LENS";
+    }
+} else {
     platform.textContent = "YOUTUBE SHORTS";
+}
+
 
     card.append(thumb, title, platform);
 
@@ -350,16 +416,28 @@ function appendPage() {
 
     document.getElementById("resultCount").textContent =
         `Showing ${displayed.toLocaleString()} of ` +
-        `${filtered.length.toLocaleString()} videos`;
+        `${filtered.length.toLocaleString()} contents`;
 }
 
 function refresh() {
     const q = search.value.toLowerCase().trim();
 
-    filtered = effects.filter(effect => {
+    
+filtered = effects.filter(effect => {
+
+    if (selectedPlatform !== "all" &&
+        effect.platform !== selectedPlatform) {
+        return false;
+    }
+
         const text = [
             effect.title,
-            effect.original_title,
+            
+effect.original_title,
+effect.platform,
+effect.description || "",
+...(effect.keywords || []),
+
             ...(effect.tags || [])
         ].join(" ").toLowerCase();
 
@@ -384,7 +462,25 @@ function refresh() {
     appendPage();
 }
 
+
+document.querySelectorAll(".platform-tabs button")
+    .forEach(button => {
+        button.addEventListener("click", () => {
+            selectedPlatform = button.dataset.platform;
+
+            document.querySelectorAll(".platform-tabs button")
+                .forEach(b => {
+                    const active = b === button;
+                    b.classList.toggle("active", active);
+                    b.setAttribute("aria-pressed", String(active));
+                });
+
+            refresh();
+        });
+    });
+
 search.addEventListener("input", refresh);
+
 sort.addEventListener("change", refresh);
 loadMore.addEventListener("click", appendPage);
 
@@ -403,15 +499,60 @@ document.getElementById("surprise")
         );
     });
 
+
+async function fetchArchive(path) {
+    const response = await fetch(path);
+
+    if (!response.ok) {
+        throw new Error(path + ": HTTP " + response.status);
+    }
+
+    const items = await response.json();
+
+    if (!Array.isArray(items)) {
+        throw new Error("Invalid archive: " + path);
+    }
+
+    return items;
+}
+
 async function init() {
     try {
-        const response = await fetch("./data/effects.json");
+        const results = await Promise.allSettled([
+            fetchArchive("./data/effects.json"),
+            fetchArchive("./data/spotlight.json"),
+            fetchArchive("./data/snapchat.json")
+        ]);
 
-        if (!response.ok) {
-            throw new Error("HTTP " + response.status);
+        const archives = results.map(result => {
+            if (result.status === "fulfilled") {
+                return result.value;
+            }
+
+            console.warn(result.reason);
+            return [];
+        });
+
+        const [youtube, spotlight, lenses] = archives;
+
+        // Mix YouTube and Spotlight while preserving
+        // their respective source order.
+        effects = [];
+
+        for (let i = 0;
+             i < Math.max(youtube.length, spotlight.length);
+             i++) {
+
+            if (youtube[i]) effects.push(youtube[i]);
+            if (spotlight[i]) effects.push(spotlight[i]);
         }
 
-        effects = await response.json();
+        // Older Snapchat Lenses follow Spotlight.
+        effects.push(...lenses);
+
+        if (!effects.length) {
+            throw new Error("No archive data available");
+        }
 
         document.getElementById("totalCount").textContent =
             effects.length.toLocaleString();

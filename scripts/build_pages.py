@@ -232,6 +232,8 @@ for i, item in enumerate(items):
 <meta name="twitter:card" content="summary_large_image">
 <style>{STYLE}</style>
 <script src="/assets/analytics.js" defer></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4677460047451450"
+     crossorigin="anonymous"></script>
 </head>
 <body>
 <main>
@@ -280,7 +282,7 @@ target="_blank" rel="noopener">{esc(item["action"])} ↗</a>
 
 <h2>Explore more effects</h2>
 <div class="related">{related}</div>
-<footer>THIS EFFECT MADE FOR YOU.</footer>
+<footer>THIS EFFECT MADE FOR YOU. &nbsp; / &nbsp; <a href="/privacy.html">Privacy</a></footer>
 </main>
 </body>
 </html>

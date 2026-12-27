@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About &amp; Creator's Journal | D🧐 Kintokido</title>
+<meta name="description" content="D KintokidoのAR・AIエフェクト制作活動、ゲーム設計、実践的な制作記録とインタラクティブ映像の技術研究。">
+<link rel="canonical" href="https://kintokido.com/about.html">
+<style>
+:root{color-scheme:dark;--bg:#101010;--fg:#f5f5f5;--muted:#bcbcbc;--line:#393939;--accent:#e5d27c}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans",sans-serif;line-height:1.8;overflow-wrap:break-word}
+a{color:var(--accent);text-underline-offset:4px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+header,main,footer{width:min(900px,calc(100% - 40px));margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:26px 0;border-bottom:1px solid var(--line);font-size:.8rem;font-weight:700;letter-spacing:.06em}
+header a,footer a{color:var(--fg)}
+main{padding:48px 0}
+h1,h2,h3{line-height:1.3;margin:0 0 16px}
+h1{font-size:clamp(2.3rem,8vw,5rem);letter-spacing:-.055em;text-transform:uppercase}
+h2{font-size:clamp(1.6rem,4vw,2.3rem)}
+h3{font-size:clamp(1.25rem,3.5vw,1.75rem)}
+p{margin:0 0 16px}
+.lead{font-size:1.15rem}
+.en{color:var(--muted);font-size:.95rem}
+.small{font-size:.85rem;color:var(--muted)}
+section{margin-top:40px;border-top:1px solid var(--line);padding-top:30px}
+article{margin-top:28px;padding:24px 0;border-top:1px solid var(--line);scroll-margin-top:16px}
+nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+ul,ol{padding-left:1.5em}
+li{margin:.3em 0}
+footer{border-top:1px solid var(--line);padding:22px 0 36px;color:var(--muted);font-size:.85rem}
+footer nav{margin-top:8px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><span>D🧐 KINTOKIDO</span><a href="/">← EFFECT ARCHIVE</a></header>
+<main>
+<h1>About &amp; Creator’s Journal</h1>
+<p class="lead">動画を「見る」だけでなく、「遊ぶ」「参加する」体験へ。</p>
+<p>KINTOKIDOは、日本を拠点にYouTube Shorts、Snapchat、TikTok向けのインタラクティブエフェクト、ARレンズ、AI映像、ミニゲームを制作・公開するクリエイティブ活動です。Effect Archiveでは、これらの作品をプラットフォーム別に探すことができます。本ページでは、作品を作る際の設計意図、実装時に見直した点、別の作品にも応用できる制作方法を紹介します。</p>
+<p class="en" lang="en">KINTOKIDO is an independent creative practice based in Japan. Explore original interactive effects, AR lenses and mini-games, together with practical notes on game design, visual effects and creative technology.</p>
+<nav aria-label="Page sections"><a href="#creator">About the creator</a><a href="#journal">Creator’s Journal</a><a href="#contact">Contact</a></nav>
+
+<section id="creator">
+<h2>About the creator</h2>
+<p>Odachi Takaki（D🧐 Kintokido / torinohito）。国立音楽大学でソノロジーを学び、デジタル映像・音響、DVD制作、映像編集環境、電子出版、インタラクティブコンテンツ、システム開発に携わってきました。現在は、映像表現とプログラミング、AIを組み合わせた作品制作を中心に活動しています。</p>
+<ul>
+<li>YouTube Effects Bounty Board：2026年に4回受賞。</li>
+<li>Snap AR × Lenslist Challenge：2026年 Honorable Mention。</li>
+<li>YouTube Effects：累計1,640万回以上の再生（2026年12月16日時点の制作エフェクト利用実績）。</li>
+<li>映像作品「The Pinch」：Cinema Royale: Paris Edition 選出。</li>
+<li>インタラクティブ作品「DREAM NODE」：Miami Media Festival 2026 Nominee。</li>
+</ul>
+<p>制作活動：<a href="https://www.youtube.com/@chantaro860">YouTube</a> · <a href="https://www.snapchat.com/@torinohito">Snapchat</a> · <a href="https://www.tiktok.com/@torinohito.lens">TikTok</a> · <a href="https://note.com/1640taro/">note</a></p>
+</section>
+
+<section id="journal">
+<h2>Creator’s Journal</h2>
+<p>公開した作品や開発中のプロジェクトを題材に、制作工程と実践的な工夫を紹介します。</p>
+<nav aria-label="制作記録の目次"><a href="#make-with-ai">Make with AI</a><a href="#sushi">Sushi Go Game</a><a href="#mouse">Whack-a-Mouse!</a><a href="#fukuwarai">Fukuwarai</a><a href="#ar-midi">AR &amp; MIDI</a></nav>
+
+<article id="make-with-ai">
+<h3>YouTube Make with AI：ゲームの設計を小さく分ける</h3>
+<p class="small">YouTube Effects / AI-assisted development</p>
+<p>自然言語によるエフェクト制作で、見た目と動作を一度に指定すると、画面の雰囲気は完成していてもゲームとしてのルールが崩れることがあります。そこで、最初のプロンプトではプレイヤーが何をするのか、いつ開始・終了するのか、何を達成すると得点になるのかを明確にし、動作を確認してから装飾を追加する方法を採っています。</p>
+<ol>
+<li>入力を決める：画面タップ、ドラッグ、顔の動きなどから主操作を選ぶ。</li>
+<li>状態を決める：開始前、プレイ中、結果表示、再スタートを分ける。</li>
+<li>得点と制限時間を決める：プレイヤーが達成条件を理解できるようにする。</li>
+<li>実際に遊び、反応時間やスコア表示を調整してから演出を追加する。</li>
+</ol>
+<p>公開後の動画を見ただけでは、エフェクトが実際に遊べるものだと伝わらない場合があります。短い操作案内や開始ボタンは、ゲームの入口として見た目と同じくらい重要です。</p>
+<p class="en" lang="en">Start with a clearly defined input, game state and scoring rule. Test the interaction before layering on decorative particles or animations.</p>
+<p><a href="https://note.com/1640taro/n/n5a86aac6eca0">関連記事：Make with AI 正式公開とゲーム制作の紹介（note）</a></p>
+</article>
+
+<article id="sushi">
+<h3>Sushi Go Game：回転寿司を20秒のゲームにする</h3>
+<p class="small">Game design / YouTube Shorts</p>
+<p>回転寿司のレーンを流れる寿司をタップして集めるミニゲームです。20秒間で食べた皿のスコアを競います。通常の寿司に加え、金色の皿に載った特上トロを3ポイント、ワサビの皿をマイナス2ポイントとすることで、反射的にタップするだけでなく、皿の見分けが必要になるルールにしました。</p>
+<p>短時間のゲームでは、判断に時間をかけさせ過ぎないことも重要です。特別な皿は何が起きるか分かるように通常の皿と視覚的に区別し、ヒット時は星の演出で操作が受け付けられたことを伝えます。スコアの変化と視覚的フィードバックは、同じタイミングで反映されるのが理想です。</p>
+<p>同様のゲームを作る場合、まず通常のアイテムだけでレーンの出現・移動・タップを安定させ、その後に得点の異なるアイテムを追加すると、問題が発生した時にどの機能が原因か切り分けやすくなります。</p>
+<p class="en" lang="en">A 20-second conveyor-belt game rewards quick selection. Premium sushi scores +3 while wasabi costs −2; distinct plate visuals and immediate hit feedback help players read the rules.</p>
+<p><a href="/effects/youtube/gE-1rKvSyVk/">作品を見る：Sushi Go Game</a></p>
+</article>
+
+<article id="mouse">
+<h3>Whack-a-Mouse!：何をタップしても楽しいゲームへ</h3>
+<p class="small">Interaction design / Arcade mini-game</p>
+<p>レンガの壁に開いた9つの穴から現れるネズミをタップする30秒のミニゲームです。通常の灰色のネズミは10ポイント、まれに現れる金色のネズミは50ポイント。タップした瞬間に「+10」「+50」を表示し、ネズミの出現時間は1秒に調整しました。</p>
+<p>制作途中では猫を登場させ、タップすると減点になる案も検討しました。しかし、短い出現時間で反射的にタップするプレイでは、罰則がゲームの楽しさを損ないかねません。今回は猫を外し、通常のネズミと得点の高い金色のネズミに集中するルールに変更しました。</p>
+<p>この例のポイントは、ゲーム要素を増やすことが常に改善になるわけではないという点です。ヒットの感触、出現テンポ、得点の期待値を調整し、複雑なルールに依存せず繰り返し遊べる仕組みを目指しました。</p>
+<p class="en" lang="en">This 30-second tapping game uses nine holes, one-second appearances and two positive scoring targets. A penalty character was dropped to preserve the straightforward rhythm of play.</p>
+</article>
+
+<article id="fukuwarai">
+<h3>Fukuwarai：配置すること自体を遊びにする</h3>
+<p class="small">Drag-and-drop / Japanese New Year</p>
+<p>福笑いを題材に、空白の顔に左右の目、鼻、口の4パーツをドラッグして配置するエフェクトを制作しました。4つのパーツを配置するとコンフェッティや金色の粒子が出現し、完成を祝う表示と、もう一度遊ぶためのボタンが現れます。</p>
+<p>完成した顔をライブカメラに重ねる案も試しましたが、配置後のパーツを顔の動きに追従させる処理が期待どおりに動かず、華やかな背景も失われました。そのため、完成時には作品のパーツと祝祭感のある背景を残す構成に戻しました。</p>
+<p>このようなドラッグ操作では、美しく配置できたかどうかを機械的に評価するより、必要なパーツがそろったことを完成条件とする方が、予想外の顔を作る遊びの面白さを保てます。再スタート時にパーツや完成状態が正しくリセットされるかも、確認すべきポイントです。</p>
+<p class="en" lang="en">Four freely placed facial features form a Japanese New Year game. The celebration rewards completing a creation, rather than enforcing a perfect face.</p>
+</article>
+
+<article id="ar-midi">
+<h3>8116：ARの身体動作をMIDIにつなぐ</h3>
+<p class="small">Interactive art / Camera Kit / MIDI</p>
+<p>8116は、ギターや身体の動きによるリアルタイム映像表現を試すインタラクティブ映像プロジェクトです。Webブラウザの音声処理や映像表現にSnap Camera Kitを組み合わせ、ARレンズと音楽制作環境をつなぐ実験を行っています。</p>
+<p>TwoHandsMIDIの実験では、両手の距離からMIDI音程を選び、手の縦方向の動きをCC7（音量）、横方向をCC74（音色変化）へ割り当てました。Lens Studio側で検出した動きの情報をWebアプリへ送り、MIDI出力を通じてGarageBandで音が反応する構成を検証しました。</p>
+<p>身体動作を音楽パラメータへ変換する際は、動きの小さな揺れが不要な音程変更を起こさないよう、音程の段階化や変化のしきい値を検討する価値があります。連続的な音量や音色は滑らかさが重要ですが、音程の切り替えは明確な境界が演奏しやすさに関係します。同じトラッキング情報でも、制御したい音楽パラメータによって処理を変える必要があるということです。</p>
+<p class="en" lang="en">The 8116 project connects body motion and AR visuals to a browser-based MIDI workflow. Two-hand distance selects pitch; vertical and horizontal movement control MIDI CC7 and CC74.</p>
+</article>
+<p>その他の制作記録は <a href="https://note.com/1640taro/">note「1640taro」</a> でも公開しています。</p>
+</section>
+
+<section id="contact">
+<h2>Contact &amp; collaborations</h2>
+<p>オリジナルエフェクトやARフィルター、ミニゲームの企画・制作、インタラクティブ映像に関するご相談は、お問い合わせページからご連絡ください。</p>
+<p><a href="/contact.html">お問い合わせ / Contact →</a></p>
+</section>
+</main>
+<footer>© 2026 KINTOKIDO / TabSpace Inc.
+<nav aria-label="Footer"><a href="/">Effect Archive</a><a href="/privacy.html">Privacy</a><a href="/contact.html">Contact</a></nav>
+</footer>
+</body>
+</html>

@@ -232,8 +232,6 @@ for i, item in enumerate(items):
 <meta name="twitter:card" content="summary_large_image">
 <style>{STYLE}</style>
 <script src="/assets/analytics.js" defer></script>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4677460047451450"
-     crossorigin="anonymous"></script>
 </head>
 <body>
 <main>
@@ -320,7 +318,8 @@ ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
 ET.register_namespace("", ns)
 sitemap = ET.Element(f"{{{ns}}}urlset")
 
-urls = [BASE + "/"] + [
+static_urls = [BASE + "/", BASE + "/about.html"]
+urls = static_urls + [
     BASE + item["path"]
     for item in items if item["indexable"]
 ]
@@ -336,5 +335,5 @@ ET.ElementTree(sitemap).write(
 )
 
 print("Generated pages:", len(items))
-print("Indexable effect pages:", len(urls) - 1)
+print("Indexable effect pages:", len(urls) - len(static_urls))
 print("Sitemap URLs:", len(urls))

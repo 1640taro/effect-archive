@@ -70,7 +70,7 @@ git add scripts/build_pages.py
 git add scripts/archive_utils.py
 git add scripts/build_archive.py
 git add -A -- effects/
-git add sitemap.xml
+git add index.html about.html sitemap.xml
 
 
 git add data/effects.json

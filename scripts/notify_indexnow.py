@@ -70,7 +70,9 @@ for url in urls:
     if parsed.netloc != "kintokido.com":
         raise SystemExit("ERROR: Unexpected host.")
 
-    page = ROOT / parsed.path.lstrip("/") / "index.html"
+    page = ROOT / parsed.path.lstrip("/")
+    if not parsed.path.endswith(".html"):
+        page = page / "index.html"
 
     if not page.is_file():
         raise SystemExit("ERROR: Missing page: " + str(page))
